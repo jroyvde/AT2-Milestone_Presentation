@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lodestone: Milestone Presentation</title>
+    <link rel="stylesheet" href="normalize.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Lodestone</h1>
+        <h2>Milestone Presentation</h2>
+        <br />
+        <h3>Jacob van der Eynden</h3>
+    </header>
+    <main>
+        <div class="writtencontainer">
+            <div class="uisection">
+                <h3>Conceptual response</h3>
+                <p style="text-align: center;">Wireframes:</p>
+                <div class="wireframes">
+                    <div>
+                        <img src="/assets/screen-prism.png" />
+                        <p>Prism Screen</p>
+                    </div>
+                    <div>
+                        <img src="/assets/screen-map.png" />
+                        <p>Map Screen</p>
+                    </div>
+                    <div>
+                        <img src="/assets/screen-view.png" />
+                        <p>View Screen</p>
+                    </div>
+                </div>
+                    <p>I decided to explore the "spatial control" prompt for my project. Abstract, movement into and within. Prism or lodestone as outer layer, within which different spaces could be experienced. Spatiality on Map Screen, with smooth movements between different parts of a larger map visual, but I wasn't able to implement this in time for my prototype.</p>
+                    <p>My concept for the project was to create a sort of cryptic, digitalised diary, which would allow users to explore different places that have been "waypoints" for me this year. These would either be placed I have visited often, or places where significant events have occurred. Different visual and audio effects would be applied to the places to abstractly reflect my own experiences. At its core, it's about human emotion and experience, but while showing it through a very abstracted and alien lens.</p>
+                    <p>My design drew inspiration from the digital horror web series Petscop, where the titular game contains a number of abstract user interfaces with unclear purposes. I was also inspired by the works of Ryoji Ikeda, which feature unconventional data visualisations, and a raw digital aesthetic.</p>
+                    <p>I used the following as placeholder assets in my prototype. They will all be replaced with custom sound and visuals in the final project:</p>
+                    <p><a href="https://maps.stamen.com/toner-background/">https://maps.stamen.com/toner-background/</a></p>
+                    <p><a href="https://opengameart.org/content/park-ambiences">https://opengameart.org/content/park-ambiences</a></p>
+                    <p><a href="https://commons.wikimedia.org/wiki/File:Royal_Botanic_Gardens_Melbourne_Southern_Lawn_2017.jpg">https://commons.wikimedia.org/wiki/File:Royal_Botanic_Gardens_Melbourne_Southern_Lawn_2017.jpg</a></p>
+                    <p><a href="https://en.wikipedia.org/wiki/File:MelbourneArts.JPG">https://en.wikipedia.org/wiki/File:MelbourneArts.JPG</a></p>
+                    <p><a href="https://commons.wikimedia.org/wiki/File:RMIT_University_at_twilight.jpg">https://commons.wikimedia.org/wiki/File:RMIT_University_at_twilight.jpg</a></p>
+                    <p></p>
+                <h3>Technical approach</h3>
+                <p style="text-align: center;">System Map:</p>
+                <img src="/assets/flowchart.png" />
+                    <p>I decided early on I wanted to experiment with React, for the sake of developing my own skills. This ended up being a crucial choice for my design, which featured multiple screens with different interactive elements. Using React helped me to keep my code modular and readable as I continued to expand on it.</p>
+                    <p>I used Tone to generate the sound effects featured throughout the prototype. I used Tone.Synth to create the button sounds, and Tone.Noise combined with various effects to create the low, grinding sound heard throughout the app. I also used Tone.BitCrusher to apply distortion to the ambience recordings heard on the View Screen.</p>
+                    <p>The JavaScript method I chose to experiment with was navigator.geolocation.getCurrentPosition(). Each of the places you can view through the app have a latitude and longitude value assigned internally. These are compared to the user's location. Each place is then assigned a "proximity" value, which controls the intensity of the distortion applied to the ambience sound. Places closer to the user sound clearer, while further away places are distorted more. For my final project, I also want to apply visual distortion to the photographs, as well as apply additional, emotion-based effects.</p>
+                    <p>I knew from early on that I wanted to use some 3D elements in my design. As a reference for creating the main 3D visual, I studied the following examples published by GeeksforGeeks contributor Bhargavi Chella, which show how to create and manipulate a 3D cube using CSS and JavaScript.</p>
+                    <p><a href="https://www.geeksforgeeks.org/javascript/css-viewer-cube-without-three-js-using-vanilla-javascript/">https://www.geeksforgeeks.org/javascript/css-viewer-cube-without-three-js-using-vanilla-javascript/</a></p>
+                    <p></p>
+                <h3>User testing</h3>
+                    <p style="text-align: center;">Deployed Prototype: <a href="https://melodic-froyo-4eb873.netlify.app/">https://melodic-froyo-4eb873.netlify.app/</a></p>
+                    <p>My feedback questions for user testing were:</p>
+                    <ol>
+                        <li>Was navigating the app intuitive?</li>
+                        <li>What do you think the location information was used for?</li>
+                        <li>Was there anything that confused or frustrated you?</li>
+                        <li>What do you think the app's purpose might be?</li>
+                    </ol>
+                    <p>Thankfully, everyone who tested my app found it fairly intuitive to navigate.</p>
+                    <p>I wanted it to be fairly clear what the user's coordinates were being used for: determining the proximity values for each place. Some users picked up on this, but others were more confused. I could have phrased this question more clearly, as in retrospect, it wasn't obvious what I meant by "location information".</p>
+                    <p>There was a fair amount of confusion among the testers, though most of it was directed towards elements that were either deliberately ambiguous, or not fully implemented yet.</p>
+                    <p>Some of the responses for the final question were interesting, as people guessed the app's purpose might be to be a map, or to encourage exploration. This might be an interesting element to explore as I develop the concept further. For example, I could potentially add some kind of "reward" for accessing the app while located very close to a specific place.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
